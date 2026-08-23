@@ -122,7 +122,7 @@ export default function AppUI({ destroyedCount, hasPose }) {
         gap: '6px'
       }}>
         <div>🔐 No worries, just fun!</div>
-        <a href="https://github.com/funnyone7436/Rain-In-Halloween" target="_blank" rel="noreferrer" style={{ color: '#ff6600', textDecoration: 'none', fontWeight: 'bold' }}>
+        <a href="https://funnyone7436.github.io/Halloween-Game-2026/" target="_blank" rel="noreferrer" style={{ color: '#ff6600', textDecoration: 'none', fontWeight: 'bold' }}>
           🔍 View full source
         </a>
       </div>
