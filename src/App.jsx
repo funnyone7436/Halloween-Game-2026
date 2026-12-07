@@ -19,7 +19,7 @@ export default function App() {
   const hasTriggeredMusicRef = useRef(false) 
 
   return (
-    <div style={{ width: '100vw', height: '100vh', position: 'relative' }}>
+    <div style={{ width: '100vw', height: '100dvh', minHeight: '100%', position: 'relative', touchAction: 'none' }}>
       
       <AppUI destroyedCount={destroyedCount} hasPose={hasPose} />
       

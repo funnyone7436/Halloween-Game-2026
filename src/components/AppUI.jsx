@@ -64,63 +64,26 @@ export default function AppUI({ destroyedCount, hasPose }) {
 
   return (
     <>
-      <div style={{
-        position: 'absolute',
-        top: 20,
-        left: 20, 
-        zIndex: 9999,
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '8px'
-      }}>
+      <div className="hw-hud-stack">
         {/* The Disappeared GLB Counter */}
-        <div style={{
-          backgroundColor: 'rgba(0,0,0,0.8)',
-          color: 'white',
-          padding: '8px 16px', 
-          borderRadius: '8px', 
-          fontSize: '18px', 
-          fontWeight: 'bold',
-          border: '2px solid #ff6600',
-          boxShadow: '0 4px 12px rgba(255, 102, 0, 0.3)',
-          textAlign: 'center'
-        }}>
+        <div className="hw-hud-card">
           🎃 Smashed: {displayCount}
         </div>
 
         {/* The Timer Display */}
-        <div style={{
-          backgroundColor: 'rgba(0,0,0,0.8)',
-          color: timeLeft <= 10 ? '#ff3333' : 'white', 
-          padding: '8px 16px',
-          borderRadius: '8px',
-          fontSize: '18px',
-          fontWeight: 'bold',
-          border: '2px solid',
-          borderColor: timeLeft <= 10 ? '#ff3333' : '#ff6600',
-          boxShadow: '0 4px 12px rgba(255, 102, 0, 0.3)',
-          textAlign: 'center'
-        }}>
+        <div
+          className="hw-hud-card"
+          style={{
+            color: timeLeft <= 10 ? '#ff3333' : 'white',
+            borderColor: timeLeft <= 10 ? '#ff3333' : '#ff6600',
+          }}
+        >
           ⏱️ Time: {formattedTime}
         </div>
       </div>
 
-{/* Bottom Right: Source Link & No Worries */}
-      <div style={{
-        position: 'absolute',
-        bottom: 20,
-        right: 20,
-        backgroundColor: 'rgba(0,0,0,0.6)',
-        color: 'white',
-        padding: '8px 12px',
-        borderRadius: '8px',
-        fontSize: '14px',
-        zIndex: 1000,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'flex-start', // 🚨 This forces the emojis to line up perfectly on the left!
-        gap: '6px'
-      }}>
+      {/* Bottom Right: Source Link & No Worries */}
+      <div className="hw-source-card">
         <div>🔐 No worries, just fun!</div>
         <a href="https://funnyone7436.github.io/Halloween-Game-2026/" target="_blank" rel="noreferrer" style={{ color: '#ff6600', textDecoration: 'none', fontWeight: 'bold' }}>
           🔍 View full source
@@ -129,36 +92,17 @@ export default function AppUI({ destroyedCount, hasPose }) {
 
       {/* Game Over Overlay Screen */}
       {isGameOver && (
-        <div style={{
-          position: 'absolute',
-          top: 0, left: 0, right: 0, bottom: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.85)',
-          zIndex: 10000,
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center',
-          color: 'white'
-        }}>
-          <h1 style={{ fontSize: '64px', color: '#ff6600', margin: '0 0 20px 0', textShadow: '2px 2px 8px #000' }}>
+        <div className="hw-gameover-overlay">
+          <h1 className="hw-gameover-title">
             🎃 Time's Up! 🎃
           </h1>
-          <h2 style={{ fontSize: '36px', margin: '0 0 40px 0' }}>
+          <h2 className="hw-gameover-score">
             You Smashed {displayCount} Items!
           </h2>
-          <button 
+          <button
+            type="button"
+            className="hw-gameover-btn"
             onClick={() => window.location.reload()}
-            style={{
-              padding: '16px 32px',
-              fontSize: '24px',
-              backgroundColor: '#ff6600',
-              color: 'white',
-              border: 'none',
-              borderRadius: '12px',
-              cursor: 'pointer',
-              fontWeight: 'bold',
-              boxShadow: '0 4px 12px rgba(255, 102, 0, 0.5)'
-            }}
           >
             Play Again
           </button>
